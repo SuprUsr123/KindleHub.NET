@@ -1,0 +1,51 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="920" d:DesignHeight="560"
+        x:Class="KindleHub.Client.Views.DebugConsoleWindow"
+        Title="KindleHub debug console" Width="920" Height="560"
+        CanResize="True" WindowStartupLocation="CenterOwner">
+    <Border Background="{DynamicResource ControlFillColorDefault}" Padding="12">
+        <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+            <!-- toolbar: level filter, text filter, follow toggle, actions -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+                <TextBlock Text="Level" VerticalAlignment="Center"/>
+                <ComboBox ItemsSource="{Binding Choices}" SelectedIndex="{Binding LevelIndex}" MinWidth="150"/>
+                <TextBox Text="{Binding FilterText}" PlaceholderText="Filter by text…" MinWidth="190"
+                         VerticalAlignment="Center"/>
+                <CheckBox Content="Follow" IsChecked="{Binding FollowTail}" VerticalAlignment="Center"/>
+                <Button Content="Copy all" Click="CopyAll_Click"/>
+                <Button Content="Save to file" Command="{Binding SaveCommand}"/>
+                <Button Content="Clear" Command="{Binding ClearCommand}"/>
+            </StackPanel>
+
+            <TextBlock Grid.Row="1" Text="{Binding HeaderText}" Foreground="Gray" FontSize="12" Margin="0,0,0,6"/>
+
+            <!-- live log rows -->
+            <Border Grid.Row="2" BorderBrush="{DynamicResource ControlBorderBrush}" BorderThickness="1"
+                    CornerRadius="6" ClipToBounds="True">
+                <ListBox x:Name="LogList" Background="Transparent" ItemsSource="{Binding Rows}"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="Auto,Auto,Auto,*" ColumnSpacing="10" Margin="2,1">
+                                <TextBlock Grid.Column="0" Text="{Binding Time}" FontSize="12" Foreground="Gray"
+                                           FontFamily="Consolas,DejaVu Sans Mono,monospace"/>
+                                <TextBlock Grid.Column="1" Text="{Binding LevelText}" FontSize="12" FontWeight="Bold"
+                                           Width="62" Foreground="{Binding LevelBrush}"/>
+                                <TextBlock Grid.Column="2" Text="{Binding Category}" FontSize="12" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Column="3" Text="{Binding Message}" FontSize="12" TextWrapping="Wrap"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+
+            <TextBlock Grid.Row="3" Text="{Binding StatusText}" Foreground="{DynamicResource AccentFillColorDefaultBrush}"
+                       FontSize="12" Margin="0,8,0,0"/>
+        </Grid>
+    </Border>
+</Window>
